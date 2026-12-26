@@ -1,0 +1,120 @@
+{
+ "status": "FROZEN. Approved by the user on 2026-11-16 (phase 5). Nothing in this file or in the code changes after test results are seen.",
+ "agent": {
+  "ppo": "token",
+  "target_kl": 0.015,
+  "keep_ckpts": true
+ },
+ "agent_improved": {
+  "site_window": 168,
+  "site_sets": 64,
+  "train_h": 3,
+  "site_credit": "loo"
+ },
+ "jointplace_w": {
+  "cities": [
+   "shanghaib"
+  ],
+  "seeds": 3
+ },
+ "plain_keys": [],
+ "train": {
+  "updates": 300,
+  "eval_every": 25,
+  "n_val_es": 6
+ },
+ "lp_updates": 100,
+ "ga": {
+  "pop": 30,
+  "gens": 40
+ },
+ "fitness_eps": 4,
+ "burst": {
+  "util": 0.8,
+  "horizon": 48,
+  "radius_km": 4.0,
+  "spill": [
+   0.5,
+   0.5
+  ],
+  "dur": [
+   4,
+   13
+  ],
+  "factor": 5.0,
+  "rate": 0.5,
+  "upd_scale": 0.6
+ },
+ "sweep_upd_scale": 0.6,
+ "small_upd_scale": 0.3,
+ "seeds": {
+  "e1_shanghai_b": 20,
+  "e1_milan": 10,
+  "appendix": 3,
+  "sensitivity": 5
+ },
+ "budget_curve": {
+  "mults": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "methods": [
+   "Joint SA",
+   "GA+SA-static",
+   "JointPlace+Search"
+  ],
+  "seeds": 3,
+  "data": "Shanghai-B test, 20 episodes"
+ },
+ "simulator_v3": {
+  "server": "one NVIDIA T4 16 GB per site: C = 3.6e6 GPU-ms/h, M = 16 GB",
+  "llm_tok_ms": 59.1,
+  "llm_tokens": {
+   "in": 32,
+   "out": 96
+  },
+  "llm_sla_ms": 20000,
+  "small_svc_ms": {
+   "triage": 12.96,
+   "asr": 37.23,
+   "vision": 4.7,
+   "traffic": 3.0
+  },
+  "kappa_ms_per_km": 0.01,
+  "kappa_sensitivity": {
+   "lo": 0.005,
+   "hi": 0.0215
+  },
+  "cloud_sensitivity": {
+   "price": {
+    "gamma_llm": 2.333e-05
+   },
+   "a100": {
+    "cloud_tok_ms": 23.7
+   }
+  },
+  "weights_sensitivity": [
+   "W1",
+   "W2",
+   "W3"
+  ]
+ },
+ "test_data": {
+  "main": "Shanghai-B (stations ranked 201-400), test part of the 60/15/25 chronological split",
+  "second": "Milan (Telecom Italia, 196 zones)",
+  "appendix": "EUA (caveats in the paper)",
+  "test_episode_seed": 12345
+ },
+ "development": "Every value above was chosen on validation data (Shanghai-A); the old test window was never evaluated. Phase-4 evidence: review_checks/phase4_validation_diagnostics.md.",
+ "approval": {
+  "jointplace_w": "option B: appendix only, Shanghai-B, 3 seeds",
+  "cloud_model": "main model keeps the pre-declared T4 rate in the cloud (gamma 0.5 per request); the A100 and API-price cases are sensitivity results only",
+  "test_set": "run once; no change after seeing test results"
+ },
+ "frozen_at": "2026-11-16 05:06:57"
+}
